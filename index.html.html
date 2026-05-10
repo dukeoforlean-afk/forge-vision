@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Forge — AI Website Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070a;--bg2:#0e0e13;--bg3:#15151c;
+  --b:rgba(255,255,255,0.06);--b2:rgba(255,255,255,0.12);
+  --t:#f0effe;--mu:#6a6a7e;--mu2:#3c3c50;
+  --v:#8b5cf6;--v2:#7c3aed;--vg:rgba(139,92,246,0.22);--vs:rgba(139,92,246,0.07);
+  --gold:#f4c642;
+  --f:'Inter',sans-serif;--d:'Syne',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--bg);color:var(--t);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);background:rgba(7,7,10,0.82);backdrop-filter:blur(24px);border-bottom:1px solid var(--b)}
+.nl{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--d);font-size:21px;font-weight:900;color:var(--t);letter-spacing:-0.02em}
+.lm{width:30px;height:30px;background:linear-gradient(135deg,var(--v),#a78bfa);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 24px var(--vg);transition:transform 0.3s;cursor:pointer}
+.lm:hover{transform:rotate(-10deg) scale(1.1)}
+.nr{display:flex;align-items:center;gap:6px}
+.nla{padding:7px 15px;font-size:14px;color:var(--mu);text-decoration:none;border-radius:8px;font-weight:500;transition:all 0.2s}
+.nla:hover{color:var(--t);background:rgba(255,255,255,0.04)}
+.ncta{padding:9px 20px;background:var(--v);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:all 0.2s;box-shadow:0 4px 20px var(--vg)}
+.ncta:hover{background:var(--v2);box-shadow:0 6px 32px rgba(139,92,246,0.45);transform:translateY(-1px)}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 max(5vw,24px) 0;overflow:hidden}
+#pc{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;cursor:none}
+.hero-content{position:relative;z-index:2;width:100%;padding:2.8rem max(5vw,24px) 3.2rem;background:linear-gradient(to top,rgba(5,4,14,0.96) 0%,rgba(5,4,14,0.88) 60%,rgba(5,4,14,0) 100%);border-top:1px solid rgba(255,255,255,0.06)}
+.hbadge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 10px;background:var(--vs);border:1px solid rgba(139,92,246,0.22);border-radius:100px;font-size:13px;font-weight:600;color:#b09ef5;margin-bottom:28px;opacity:0;animation:fu 0.8s ease 2.8s forwards}
+.bd{width:7px;height:7px;background:var(--v);border-radius:50%;animation:pulse2 2s ease-in-out infinite}
+@keyframes pulse2{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--vg)}50%{opacity:0.5;box-shadow:0 0 0 8px transparent}}
+.hero-tag{font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(160,130,255,0.7);margin-bottom:18px;opacity:0;animation:fu 0.6s ease 0.2s forwards}
+.hero-sub{font-size:clamp(15px,1.8vw,19px);color:#b8b0d8;max-width:520px;line-height:1.78;margin:16px auto 36px;opacity:0;animation:fu 0.8s ease 0.7s forwards;text-shadow:0 1px 12px rgba(4,3,14,0.9)}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fu 0.8s ease 1.0s forwards}
+.bp{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;background:var(--v);color:#fff;text-decoration:none;border-radius:11px;font-size:15px;font-weight:700;box-shadow:0 4px 32px var(--vg);transition:all 0.2s;border:none;font-family:var(--f);cursor:pointer}
+.bp:hover{background:var(--v2);box-shadow:0 8px 48px rgba(139,92,246,0.5);transform:translateY(-2px)}
+.bg2{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;background:transparent;color:var(--mu);border:1px solid var(--b2);border-radius:11px;font-size:15px;font-weight:500;text-decoration:none;transition:all 0.2s}
+.bg2:hover{color:var(--t);border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.03)}
+.hproof{display:flex;align-items:center;gap:22px;margin-top:52px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fu 0.8s ease 1.3s forwards}
+.pavs{display:flex}
+.pav{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;background:linear-gradient(135deg,var(--v),#10b981);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.pav:first-child{margin-left:0}
+.pdiv{width:1px;height:20px;background:var(--b2)}
+.psn{font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(4,3,14,0.95)}
+.psl{font-size:11px;color:#9890c0;text-shadow:0 1px 6px rgba(4,3,14,0.9)}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.mw{position:relative;z-index:1;overflow:hidden;padding:0 0 80px;-webkit-mask:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);mask:linear-gradient(90deg,transparent,black 10%,black 90%,transparent)}
+.mt{display:flex;gap:44px;animation:mq 24s linear infinite;width:max-content}
+.mw:hover .mt{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mi{font-family:var(--d);font-size:18px;font-weight:800;color:var(--t);opacity:0.2;letter-spacing:-0.02em;white-space:nowrap}
+.md{color:var(--v);opacity:0.4}
+section{position:relative;z-index:1}
+.con{max-width:1120px;margin:0 auto;padding:0 max(5vw,24px)}
+.sp{padding:96px 0}
+.ey{font-size:11px;text-transform:uppercase;letter-spacing:0.16em;color:var(--v);font-weight:700;margin-bottom:14px;display:block}
+.sh{font-family:var(--d);font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.08;letter-spacing:-0.035em;color:var(--t);margin-bottom:16px}
+.ss{font-size:17px;color:var(--mu);line-height:1.75;max-width:520px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);border-radius:18px;overflow:hidden;margin-top:52px}
+.fc{padding:36px 30px;background:var(--bg);transition:background 0.3s;position:relative;overflow:hidden}
+.fc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 0 0,var(--vs),transparent 65%);opacity:0;transition:opacity 0.4s}
+.fc:hover{background:var(--bg2)}
+.fc:hover::before{opacity:1}
+.fi{width:44px;height:44px;background:var(--vs);border:1px solid rgba(139,92,246,0.14);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;transition:transform 0.3s}
+.fc:hover .fi{transform:scale(1.12) rotate(-5deg)}
+.fn{font-size:15px;font-weight:700;color:var(--t);margin-bottom:8px}
+.fd{font-size:13px;color:var(--mu);line-height:1.68}
+.so{padding:96px 0;overflow:hidden}
+.shdr{max-width:1120px;margin:0 auto 48px;padding:0 max(5vw,24px)}
+.sc{display:flex;gap:20px;padding:8px max(5vw,24px) 24px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none}
+.sc::-webkit-scrollbar{display:none}
+.sc:active{cursor:grabbing}
+.sk{flex-shrink:0;width:285px;border-radius:18px;overflow:hidden;border:1px solid var(--b);transition:all 0.38s}
+.sk:hover{transform:translateY(-9px) scale(1.015);border-color:var(--b2);box-shadow:0 28px 80px rgba(0,0,0,0.55)}
+.sp2{height:170px;position:relative;overflow:hidden}
+.sp2::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent 55%)}
+.stag2{position:absolute;bottom:13px;left:13px;z-index:2;font-size:10px;font-weight:700;padding:4px 11px;border-radius:100px;text-transform:uppercase;letter-spacing:0.09em;backdrop-filter:blur(10px)}
+.td{background:rgba(255,255,255,0.14);color:rgba(255,255,255,0.92)}
+.tl{background:rgba(0,0,0,0.12);color:rgba(0,0,0,0.68)}
+.si2{padding:16px 20px 20px;background:var(--bg2)}
+.sn2{font-size:14px;font-weight:700;color:var(--t);margin-bottom:5px}
+.sd2{font-size:12px;color:var(--mu);line-height:1.55}
+.sts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sta{padding:3px 9px;background:var(--vs);border:1px solid rgba(139,92,246,0.12);border-radius:100px;font-size:10px;color:#a78bfa;font-weight:600}
+.s1{background:linear-gradient(160deg,#080808,#0f0a0a 50%,#2d0000)}
+.s2{background:linear-gradient(160deg,#f7f9ff,#edf1ff 50%,#dde4f5)}
+.s3{background:radial-gradient(ellipse at 30% 20%,#0a0520,#04020e 60%,#000)}
+.s4{background:linear-gradient(145deg,#0a0015,#150030 40%,#300060)}
+.s5{background:linear-gradient(145deg,#02100a,#041a0c 50%,#031408)}
+.s6{background:linear-gradient(145deg,#fdf4e3,#fae8c4 50%,#eebc6a)}
+.s7{background:linear-gradient(145deg,#e8f0ff,#d0e0ff 50%,#88aaff)}
+.s8{background:linear-gradient(160deg,#0c0c0c,#111 50%,#1a1a1a)}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--b);border-radius:18px;overflow:hidden;margin-top:56px}
+.stp{padding:42px 34px;background:var(--bg);transition:background 0.3s}
+.stp:hover{background:var(--bg2)}
+.stnum{font-family:var(--d);font-size:68px;font-weight:900;color:rgba(139,92,246,0.1);line-height:1;letter-spacing:-0.05em;margin-bottom:18px;transition:color 0.4s}
+.stp:hover .stnum{color:rgba(139,92,246,0.22)}
+.sticon{font-size:28px;margin-bottom:16px;display:block}
+.stt{font-size:16px;font-weight:700;color:var(--t);margin-bottom:9px}
+.std{font-size:13px;color:var(--mu);line-height:1.7}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.tc{background:var(--bg2);border:1px solid var(--b);border-radius:16px;padding:28px;transition:all 0.3s}
+.tc:hover{border-color:var(--b2);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.3)}
+.tst{font-size:13px;color:#f59e0b;margin-bottom:14px;letter-spacing:2px}
+.ttx{font-size:14px;color:var(--t);line-height:1.72;margin-bottom:20px;font-style:italic}
+.tau{display:flex;align-items:center;gap:12px}
+.tav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--v),#10b981);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.tan2{font-size:13px;font-weight:700;color:var(--t)}
+.tar{font-size:11px;color:var(--mu)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.pc{background:var(--bg2);border:1px solid var(--b);border-radius:18px;padding:34px 28px;transition:all 0.3s;position:relative}
+.pc:hover{transform:translateY(-5px)}
+.pc.ft{border-color:rgba(139,92,246,0.4);background:linear-gradient(145deg,rgba(139,92,246,0.07),var(--bg2));box-shadow:0 0 50px rgba(139,92,246,0.09)}
+.pbadge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--v);color:#fff;font-size:10px;font-weight:800;padding:4px 14px;border-radius:100px;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+.ppl{font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--mu);font-weight:700;margin-bottom:16px}
+.ppr{font-family:var(--d);font-size:46px;font-weight:900;color:var(--t);letter-spacing:-0.04em;line-height:1;margin-bottom:5px}
+.ppr sub{font-size:19px;font-weight:500;vertical-align:super;line-height:1}
+.ppe{font-size:12px;color:var(--mu);margin-bottom:28px}
+.pfl{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.pfl li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--mu);line-height:1.45}
+.pfl li::before{content:'✓';color:#10b981;font-weight:800;flex-shrink:0;margin-top:1px}
+.pbt{width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f);cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;display:block;border:none}
+.pbtg{background:transparent;border:1px solid var(--b2);color:var(--t)}
+.pbtg:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.03)}
+.pbtp{background:var(--v);color:#fff;box-shadow:0 4px 22px var(--vg)}
+.pbtp:hover{background:var(--v2)}
+.ctab{background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(244,198,66,0.05));border:1px solid rgba(139,92,246,0.22);border-radius:26px;padding:76px 48px;text-align:center;position:relative;overflow:hidden}
+.ctab::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.22),transparent 70%);pointer-events:none}
+.ctab h2{font-family:var(--d);font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:-0.04em;color:var(--t);margin-bottom:16px;position:relative}
+.ctab p{font-size:17px;color:var(--mu);margin-bottom:40px;line-height:1.75;position:relative}
+.ctabs{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative}
+footer{border-top:1px solid var(--b);padding:40px max(5vw,24px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.flo{font-family:var(--d);font-size:18px;font-weight:900;color:var(--t);text-decoration:none;display:flex;align-items:center;gap:9px}
+.fls{display:flex;gap:26px;list-style:none}
+.fls a{font-size:13px;color:var(--mu);text-decoration:none;transition:color 0.2s}
+.fls a:hover{color:var(--t)}
+.fcp{font-size:12px;color:var(--mu2)}
+.bs{padding:96px 0;position:relative;z-index:1}
+.bw{max-width:800px;margin:0 auto;padding:0 max(5vw,24px)}
+.bcard{background:var(--bg2);border:1px solid var(--b2);border-radius:22px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.5)}
+.bh{padding:16px 34px 0}
+.bb{padding:26px 34px 34px}
+.fl3{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:7px}
+.inp{width:100%;font-family:var(--f);font-size:14px;color:var(--t);background:var(--bg3);border:1px solid var(--b);border-radius:10px;padding:11px 14px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;resize:vertical}
+.inp:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(139,92,246,0.13)}
+textarea.inp{min-height:84px;line-height:1.6}
+.fr{margin-bottom:18px}
+.tc2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.gc{padding:9px 10px;background:var(--bg3);border:1px solid var(--b);border-radius:10px;font-size:12px;color:var(--mu);cursor:pointer;transition:all 0.2s;font-family:var(--f);text-align:center;font-weight:500}
+.gc:hover{border-color:var(--b2);color:var(--t)}
+.gc.on{border-color:rgba(139,92,246,0.5);background:var(--vs);color:#b09ef5;font-weight:600}
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:7px}
+.spc{border:2px solid var(--b);border-radius:10px;overflow:hidden;cursor:pointer;transition:all 0.2s}
+.spc:hover{border-color:var(--b2);transform:scale(1.04)}
+.spc.on{border-color:var(--v);box-shadow:0 0 0 3px var(--vs)}
+.spcs{height:48px}
+.spcl{padding:5px 6px;background:var(--bg3);font-size:10px;font-weight:600;color:var(--mu);text-align:center;line-height:1.3}
+.spc.on .spcl{color:#b09ef5}
+.genbtn{width:100%;padding:15px;background:var(--v);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 30px var(--vg);transition:all 0.2s;margin-top:26px}
+.genbtn:hover:not(:disabled){background:var(--v2);box-shadow:0 8px 48px rgba(139,92,246,0.5);transform:translateY(-2px)}
+.genbtn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.sbr{display:flex;align-items:center;gap:12px;padding:13px 15px;background:var(--vs);border:1px solid rgba(139,92,246,0.15);border-radius:11px;margin-top:18px}
+.sp3{width:9px;height:9px;background:var(--v);border-radius:50%;flex-shrink:0;animation:pulse2 1.1s ease-in-out infinite}
+.stxt{font-size:13px;color:#b09ef5;flex:1}
+.sba{width:90px;height:3px;background:rgba(139,92,246,0.15);border-radius:100px;overflow:hidden;flex-shrink:0}
+.sf{height:100%;background:var(--v);border-radius:100px;animation:sfa 2.5s ease-in-out infinite}
+@keyframes sfa{0%{width:5%}50%{width:90%}100%{width:5%}}
+.eb{padding:13px 15px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:10px;font-size:13px;color:#fca5a5;line-height:1.55;margin-top:15px}
+.ots{display:flex;gap:2px;border-bottom:1px solid var(--b);margin-bottom:14px}
+.tab2{padding:9px 15px;font-size:13px;font-weight:600;border:none;background:transparent;cursor:pointer;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--f);transition:all 0.2s}
+.tab2.on{color:var(--v);border-bottom-color:var(--v)}
+.cbl{background:var(--bg3);border:1px solid var(--b);border-radius:11px;padding:16px;font-family:'Courier New',monospace;font-size:11px;line-height:1.75;color:var(--t);overflow:auto;max-height:420px;white-space:pre}
+.pfr{width:100%;height:500px;border:1px solid var(--b);border-radius:11px;background:#fff}
+.cpb{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;font-size:11px;color:var(--mu);cursor:pointer;font-family:var(--f);transition:all 0.2s;margin-bottom:9px}
+.cpb:hover{color:var(--t);border-color:var(--b2)}
+.rev{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.rev.vis{opacity:1;transform:none}
+@media(max-width:900px){.fg,.stg,.pg,.tg{grid-template-columns:1fr}.tc2{grid-template-columns:1fr}.gg{grid-template-columns:1fr 1fr 1fr}.spk{grid-template-columns:repeat(4,1fr)}.nla:not(.ncta){display:none}}
+@media(max-width:600px){.gg{grid-template-columns:1fr 1fr}.spk{grid-template-columns:repeat(2,1fr)}.ctab{padding:44px 24px}.bh,.bb{padding-left:18px;padding-right:18px}.pdiv{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nl"><div class="lm">&#9889;</div>Forge</a>
+  <div class="nr">
+    <a href="#features" class="nla">Features</a>
+    <a href="#styles" class="nla">Styles</a>
+    <a href="#pricing" class="nla">Pricing</a>
+    <a href="#builder" class="ncta">Start building &rarr;</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <canvas id="pc" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Turn ideas into websites</div>
+    <p class="hero-sub">Describe your business in 2 minutes. Forge&rsquo;s AI generates a stunning, premium website that converts &mdash; copy, design, and code included.</p>
+    <div class="hbtns">
+      <a href="#builder" class="bp">&#9889; Forge my site &mdash; free</a>
+      <a href="#styles" class="bg2">See examples &rarr;</a>
+    </div>
+    <div class="hproof">
+      <div class="pavs"><div class="pav">A</div><div class="pav">M</div><div class="pav">S</div><div class="pav">K</div><div class="pav">R</div></div>
+      <div><div class="psn">2,400+</div><div class="psl">sites built</div></div>
+      <div class="pdiv"></div>
+      <div><div class="psn">4.9&#9733;</div><div class="psl">avg rating</div></div>
+      <div class="pdiv"></div>
+      <div><div class="psn">&lt;10 min</div><div class="psl">build time</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mw">
+  <div class="mt">
+    <span class="mi">Premium Design</span><span class="md">&#9889;</span>
+    <span class="mi">AI Copywriting</span><span class="md">&#9889;</span>
+    <span class="mi">Mobile First</span><span class="md">&#9889;</span>
+    <span class="mi">Conversion Optimized</span><span class="md">&#9889;</span>
+    <span class="mi">Instant Deploy</span><span class="md">&#9889;</span>
+    <span class="mi">No Code</span><span class="md">&#9889;</span>
+    <span class="mi">SEO Ready</span><span class="md">&#9889;</span>
+    <span class="mi">8 Style Systems</span><span class="md">&#9889;</span>
+    <span class="mi">Premium Design</span><span class="md">&#9889;</span>
+    <span class="mi">AI Copywriting</span><span class="md">&#9889;</span>
+    <span class="mi">Mobile First</span><span class="md">&#9889;</span>
+    <span class="mi">Conversion Optimized</span><span class="md">&#9889;</span>
+    <span class="mi">Instant Deploy</span><span class="md">&#9889;</span>
+    <span class="mi">No Code</span><span class="md">&#9889;</span>
+    <span class="mi">SEO Ready</span><span class="md">&#9889;</span>
+    <span class="mi">8 Style Systems</span><span class="md">&#9889;</span>
+  </div>
+</div>
+
+<section class="sp" id="features">
+  <div class="con">
+    <span class="ey rev">Why Forge</span>
+    <h2 class="sh rev">Built for results.<br/>Not just looks.</h2>
+    <p class="ss rev">From blank page to live premium website &mdash; every detail handled by AI trained on thousands of high-converting sites.</p>
+    <div class="fg rev">
+      <div class="fc"><div class="fi">&#127912;</div><div class="fn">8 world-class design systems</div><div class="fd">Each style is a complete visual language &mdash; curated fonts, color theory, spacing, and animation choreography.</div></div>
+      <div class="fc"><div class="fi">&#9997;&#65039;</div><div class="fn">AI copywriter built in</div><div class="fd">Psychologically optimized headlines and CTAs written for your niche, audience, and business goal.</div></div>
+      <div class="fc"><div class="fi">&#9889;</div><div class="fn">Production-ready code</div><div class="fd">Clean HTML/CSS/JS. No bloated builders. No subscriptions. Your code, owned forever, deployable anywhere.</div></div>
+      <div class="fc"><div class="fi">&#128241;</div><div class="fn">Flawless on every device</div><div class="fd">Mobile-first responsive that looks stunning from a 4K monitor to the smallest phone screen.</div></div>
+      <div class="fc"><div class="fi">&#128260;</div><div class="fn">Conversion architecture</div><div class="fd">AIDA and PAS frameworks baked into every section &mdash; proven to turn visitors into paying customers.</div></div>
+      <div class="fc"><div class="fi">&#128640;</div><div class="fn">One-click deploy</div><div class="fd">Push to Vercel in seconds. Custom domain, global CDN, and SSL certificate &mdash; all configured automatically.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="so" id="styles">
+  <div class="shdr rev">
+    <span class="ey">Design systems</span>
+    <h2 class="sh">8 premium styles.<br/>Infinite possibilities.</h2>
+    <p class="ss">Each style is a complete visual identity &mdash; not a template. Pick your direction and Forge adapts every pixel.</p>
+  </div>
+  <div class="sc rev" id="styleScroll">
+    <div class="sk"><div class="sp2 s1"><canvas id="c1" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1"><span style="font-family:'Syne',sans-serif;font-size:30px;font-weight:900;color:rgba(255,255,255,0.12);letter-spacing:0.08em">NOIR</span></div><span class="stag2 td">Noir Cinematic</span></div><div class="si2"><div class="sn2">Noir Cinematic</div><div class="sd2">Film-grain dark. Bone-white type on pure black. Cinematic reveal animations and editorial drama.</div><div class="sts"><span class="sta">Film</span><span class="sta">Agency</span><span class="sta">Fashion</span></div></div></div>
+    <div class="sk"><div class="sp2 s2"><canvas id="c2" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:1"><div style="width:48px;height:2px;background:rgba(60,80,120,0.3);border-radius:2px"></div><span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:rgba(30,50,100,0.55);letter-spacing:-0.02em">ARCTIC</span></div><span class="stag2 tl">Arctic Minimal</span></div><div class="si2"><div class="sn2">Arctic Minimal</div><div class="sd2">Ice-blue whites, crystalline whitespace, ghost-light shadows. Surgical precision for SaaS and tech.</div><div class="sts"><span class="sta">SaaS</span><span class="sta">Tech</span><span class="sta">Fintech</span></div></div></div>
+    <div class="sk"><div class="sp2 s3"><canvas id="c3" style="position:absolute;inset:0;width:100%;height:100%"></canvas><span class="stag2 td">Deep Space</span></div><div class="si2"><div class="sn2">Deep Space</div><div class="sd2">Near-black cosmic void with orbiting nebula glow. Ultra-premium for luxury tech and innovation brands.</div><div class="sts"><span class="sta">Luxury</span><span class="sta">AI</span><span class="sta">Web3</span></div></div></div>
+    <div class="sk"><div class="sp2 s4"><canvas id="c4" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1"><span style="font-family:'Courier New',monospace;font-size:13px;color:rgba(255,80,200,0.8);text-shadow:0 0 15px rgba(255,80,200,0.6);letter-spacing:0.2em">NEON/TOKYO</span></div><span class="stag2 td">Neon Tokyo</span></div><div class="si2"><div class="sn2">Neon Tokyo</div><div class="sd2">Deep purple nights, pink and cyan neon, layered grids. Vibrant energy for gaming and entertainment.</div><div class="sts"><span class="sta">Gaming</span><span class="sta">Events</span><span class="sta">Entertainment</span></div></div></div>
+    <div class="sk"><div class="sp2 s5"><canvas id="c5" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:1"><span style="font-family:'Courier New',monospace;font-size:10px;color:rgba(0,220,100,0.6);letter-spacing:0.18em">BIO.SCAN</span></div><span class="stag2 td">Bio Lab</span></div><div class="si2"><div class="sn2">Bio Lab</div><div class="sd2">Biopunk green-on-black with cellular animations. For science, health, and biotech brands.</div><div class="sts"><span class="sta">Biotech</span><span class="sta">Health</span><span class="sta">Science</span></div></div></div>
+    <div class="sk"><div class="sp2 s6"><canvas id="c6" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:1"><span style="font-size:28px">&#127774;</span><span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:rgba(120,70,10,0.7)">DESERT SUN</span></div><span class="stag2 tl">Desert Sun</span></div><div class="si2"><div class="sn2">Desert Sun</div><div class="sd2">Amber, sand, and burnt sienna. Earthy luxury with artisan warmth for lifestyle and hospitality brands.</div><div class="sts"><span class="sta">Wellness</span><span class="sta">Hospitality</span><span class="sta">Luxury</span></div></div></div>
+    <div class="sk"><div class="sp2 s7"><canvas id="c7" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px;gap:8px;z-index:1"><div style="width:36px;height:4px;background:rgba(20,70,200,0.55);border-radius:2px"></div><span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:rgba(10,50,150,0.7);line-height:1.1">Enterprise<br/>Solutions</span></div><span class="stag2 tl">Cobalt Pro</span></div><div class="si2"><div class="sn2">Cobalt Pro</div><div class="sd2">Deep navy authority, crisp grids, data-forward layouts. Signals enterprise trust and credibility instantly.</div><div class="sts"><span class="sta">B2B</span><span class="sta">Finance</span><span class="sta">Legal</span></div></div></div>
+    <div class="sk"><div class="sp2 s8"><canvas id="c8" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;z-index:1"><div style="width:80%;height:1px;background:rgba(255,255,255,0.12)"></div><span style="font-family:'Georgia',serif;font-size:22px;font-style:italic;color:rgba(255,255,255,0.35);letter-spacing:0.06em">Studio</span><div style="width:60%;height:1px;background:rgba(255,255,255,0.08)"></div></div><span class="stag2 td">Studio Ink</span></div><div class="si2"><div class="sn2">Studio Ink</div><div class="sd2">Monochrome editorial with ink-black depth and silver. For design studios, photographers, creatives.</div><div class="sts"><span class="sta">Studio</span><span class="sta">Photo</span><span class="sta">Creative</span></div></div></div>
+  </div>
+</section>
+
+<section class="sp">
+  <div class="con">
+    <span class="ey rev">Process</span>
+    <h2 class="sh rev">Zero to live in three moves.</h2>
+    <div class="stg rev">
+      <div class="stp"><div class="stnum">01</div><span class="sticon">&#128221;</span><div class="stt">Describe your business</div><div class="std">Tell Forge your name, what you do, your audience, and your goal. Under 2 minutes &mdash; no wireframes or briefs needed.</div></div>
+      <div class="stp"><div class="stnum">02</div><span class="sticon">&#127912;</span><div class="stt">Choose your aesthetic</div><div class="std">Pick from 8 premium style systems. Each adapts completely &mdash; colors, typography, animations, and feel.</div></div>
+      <div class="stp"><div class="stnum">03</div><span class="sticon">&#128640;</span><div class="stt">Get your site</div><div class="std">In under 10 minutes, receive a production-ready website. Preview, download the code, or deploy to your domain.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sp">
+  <div class="con">
+    <span class="ey rev">Reviews</span>
+    <h2 class="sh rev">Founders love Forge.</h2>
+    <div class="tg rev">
+      <div class="tc"><div class="tst">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttx">&ldquo;I spent 3 months trying to get an agency to build our site. Forge gave me something better in 8 minutes. I actually cried.&rdquo;</p><div class="tau"><div class="tav">SC</div><div><div class="tan2">Sarah Chen</div><div class="tar">Founder, Nova Wellness</div></div></div></div>
+      <div class="tc"><div class="tst">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttx">&ldquo;Conversion rate went from 1.2% to 4.8% after switching to our Forge site. The AI copy alone was worth 10x the cost.&rdquo;</p><div class="tau"><div class="tav">MR</div><div><div class="tan2">Marcus Reid</div><div class="tar">CEO, PeakPro Fitness</div></div></div></div>
+      <div class="tc"><div class="tst">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttx">&ldquo;As a designer I was skeptical. Then I saw the Deep Space output. Used it as a client deliverable &mdash; jaws dropped everywhere.&rdquo;</p><div class="tau"><div class="tav">AL</div><div><div class="tan2">Anya Lindstr&ouml;m</div><div class="tar">Creative Director, Velora</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="pricing">
+  <div class="con" style="text-align:center">
+    <span class="ey rev">Pricing</span>
+    <h2 class="sh rev" style="max-width:100%">Simple. Honest. Fair.</h2>
+    <p class="ss rev" style="max-width:100%;margin:0 auto">Start free. No credit card. Cancel anytime.</p>
+    <div class="pg rev">
+      <div class="pc"><div class="ppl">Free</div><div class="ppr"><sub>$</sub>0</div><div class="ppe">forever</div><ul class="pfl"><li>1 generation/month</li><li>All 8 design styles</li><li>Full HTML export</li><li>Mobile responsive</li></ul><a href="#builder" class="pbt pbtg">Get started free</a></div>
+      <div class="pc ft"><div class="pbadge">Most popular</div><div class="ppl">Pro</div><div class="ppr"><sub>$</sub>19</div><div class="ppe">per month</div><ul class="pfl"><li>Unlimited generations</li><li>All 8 design styles</li><li>One-click Vercel deploy</li><li>Project history</li><li>ZIP export</li><li>Priority AI queue</li></ul><a href="#builder" class="pbt pbtp">Start Pro free &rarr;</a></div>
+      <div class="pc"><div class="ppl">Agency</div><div class="ppr"><sub>$</sub>79</div><div class="ppe">per month</div><ul class="pfl"><li>Everything in Pro</li><li>White-label output</li><li>Client workspaces</li><li>Custom style training</li><li>API access</li><li>Dedicated support</li></ul><a href="#builder" class="pbt pbtg">Contact us</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bs" id="builder">
+  <div class="bw">
+    <span class="ey rev" style="text-align:center;display:block">Live AI generator</span>
+    <h2 class="sh rev" style="text-align:center;max-width:100%;margin-bottom:10px">Build your site right now.</h2>
+    <p class="ss rev" style="text-align:center;max-width:100%;margin:0 auto 40px">Powered by Claude AI. Fill in the details &mdash; your premium website generates in minutes.</p>
+    <div class="bcard rev">
+      <div class="bh"><div style="display:flex;align-items:center;gap:7px;padding-bottom:16px;border-bottom:1px solid var(--b)"><div style="width:11px;height:11px;background:#ff5f57;border-radius:50%"></div><div style="width:11px;height:11px;background:#febc2e;border-radius:50%"></div><div style="width:11px;height:11px;background:#28c840;border-radius:50%"></div><div style="flex:1;background:rgba(255,255,255,0.05);border-radius:6px;padding:4px 12px;margin-left:10px;font-size:11px;color:var(--mu)">forge.ai/build</div></div></div>
+      <div class="bb">
+        <div class="tc2">
+          <div class="fr"><label class="fl3">Business name *</label><input type="text" class="inp" id="bName" placeholder="e.g. Nova Studio, PeakFit, Aria Law"/></div>
+          <div class="fr"><label class="fl3">Target audience</label><input type="text" class="inp" id="bAud" placeholder="e.g. Young professionals 25-40"/></div>
+        </div>
+        <div class="fr"><label class="fl3">What do you do? *</label><textarea class="inp" id="bDesc" placeholder="Describe your service in 1-3 sentences. What problem do you solve? What result do you deliver?"></textarea></div>
+        <div class="fr"><label class="fl3">Main goal</label><div class="gg" id="gGrid"><button class="gc on" data-goal="sales">&#128722; Sell</button><button class="gc" data-goal="leads">&#128140; Leads</button><button class="gc" data-goal="booking">&#128197; Booking</button><button class="gc" data-goal="portfolio">&#128247; Portfolio</button><button class="gc" data-goal="saas">&#128187; SaaS</button><button class="gc" data-goal="info">&#128218; Educate</button></div></div>
+        <div class="fr"><label class="fl3">Design style</label><div class="spk" id="spk"><div class="spc on" data-style="noir"><div class="spcs s1"></div><div class="spcl">Noir</div></div><div class="spc" data-style="arctic"><div class="spcs s2"></div><div class="spcl">Arctic</div></div><div class="spc" data-style="space"><div class="spcs s3"></div><div class="spcl">Space</div></div><div class="spc" data-style="tokyo"><div class="spcs s4"></div><div class="spcl">Tokyo</div></div><div class="spc" data-style="bio"><div class="spcs s5"></div><div class="spcl">Bio Lab</div></div><div class="spc" data-style="desert"><div class="spcs s6"></div><div class="spcl">Desert</div></div><div class="spc" data-style="cobalt"><div class="spcs s7"></div><div class="spcl">Cobalt</div></div><div class="spc" data-style="ink"><div class="spcs s8"></div><div class="spcl">Ink</div></div></div></div>
+        <button class="genbtn" id="genBtn" onclick="generateSite()">&#9889; Forge my website</button>
+        <div class="sbr" id="statusBar" style="display:none"><div class="sp3"></div><div class="stxt" id="statusTxt">Initializing...</div><div class="sba"><div class="sf"></div></div></div>
+        <div class="eb" id="errBox" style="display:none"></div>
+        <div id="outWrap" style="display:none;margin-top:26px">
+          <div class="ots"><button class="tab2 on" onclick="swTab('preview',this)">&#128065; Preview</button><button class="tab2" onclick="swTab('code',this)">&#128196; HTML Code</button></div>
+          <div id="tp"><iframe id="pfr" class="pfr" sandbox="allow-scripts allow-same-origin"></iframe></div>
+          <div id="tc3" style="display:none"><button class="cpb" onclick="cpCode()">&#128203; Copy code</button><div class="cbl" id="cbl"></div></div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="pbt pbtg" style="width:auto;padding:9px 18px;font-size:13px" onclick="resetB()">&#8635; Generate another</button><button class="pbt pbtp" style="width:auto;padding:9px 18px;font-size:13px" onclick="dlSite()">&#11015; Download HTML</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sp">
+  <div class="con">
+    <div class="ctab rev">
+      <h2>Ready to forge<br/>something legendary?</h2>
+      <p>Join 2,400+ businesses who launched their premium site with Forge &mdash; in minutes, not months.</p>
+      <div class="ctabs"><a href="#builder" class="bp">&#9889; Build my site &mdash; free</a><a href="#features" class="bg2">See all features &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="flo"><div class="lm" style="width:24px;height:24px;font-size:12px">&#9889;</div>Forge</a>
+  <ul class="fls"><li><a href="#features">Features</a></li><li><a href="#styles">Styles</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#builder">Builder</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
+  <div class="fcp">&copy; 2025 Forge. All rights reserved.</div>
+</footer>
+<script>
+/* FORGE HERO — COSMOS */
+(function(){
+  var booted = false;
+  function boot(){
+    if(booted) return; booted = true;
+    var cv = document.getElementById('pc');
+    if(!cv) return;
+    cv.width  = window.innerWidth;
+    cv.height = window.innerHeight;
+    var C = cv.getContext('2d');
+    if(!C) return;
+    var W = cv.width, H = cv.height, T = 0;
+    var CX = W/2, CY = H/2;
+
+    window.addEventListener('resize', function(){
+      W = cv.width  = window.innerWidth;
+      H = cv.height = window.innerHeight;
+      CX = W/2; CY = H/2;
+      buildStars(); buildNebula();
+    });
+
+    /* mouse parallax */
+    var mx = 0, my = 0;
+    document.addEventListener('mousemove', function(e){
+      mx = (e.clientX/W - 0.5) * 2;
+      my = (e.clientY/H - 0.5) * 2;
+    });
+
+    /* ── STAR FIELD ── */
+    var STARS = 1400;
+    var sx = new Float32Array(STARS), sy = new Float32Array(STARS);
+    var sz = new Float32Array(STARS); /* depth 0-1 */
+    var sa = new Float32Array(STARS); /* angle in spiral */
+    var sr = new Float32Array(STARS); /* radius */
+    var scol = new Uint8Array(STARS); /* color type */
+
+    function buildStars(){
+      for(var i = 0; i < STARS; i++){
+        /* mix: distant field + spiral arms */
+        if(i < 900){
+          /* random field */
+          sx[i] = Math.random() * W;
+          sy[i] = Math.random() * H;
+          sz[i] = Math.random();
+          scol[i] = Math.floor(Math.random() * 3);
+        } else {
+          /* spiral arm */
+          var arm = Math.floor(Math.random() * 3);
+          var armAngle = arm * 2.094; /* 120 deg apart */
+          var dist = 40 + Math.random() * Math.min(W,H) * 0.42;
+          var spread = (Math.random() - 0.5) * 0.4;
+          var angle = armAngle + dist * 0.012 + spread;
+          sx[i] = CX + Math.cos(angle) * dist;
+          sy[i] = CY + Math.sin(angle) * dist * 0.45;
+          sz[i] = 0.4 + Math.random() * 0.6;
+          scol[i] = Math.floor(Math.random() * 4) + 2;
+        }
+        sr[i] = 40 + Math.random() * Math.min(W,H) * 0.48;
+        sa[i] = Math.random() * 6.28;
+      }
+    }
+    buildStars();
+
+    /* ── NEBULA BLOBS ── */
+    var NBLOBS = 7;
+    var nbx = new Float32Array(NBLOBS), nby = new Float32Array(NBLOBS);
+    var nbr = new Float32Array(NBLOBS), nbc = new Uint8Array(NBLOBS);
+    var nbph= new Float32Array(NBLOBS);
+    function buildNebula(){
+      var cols = ['rgba(80,40,180,', 'rgba(40,80,180,', 'rgba(120,30,140,',
+                  'rgba(30,100,180,', 'rgba(160,60,120,', 'rgba(50,120,160,',
+                  'rgba(100,50,200,'];
+      for(var i = 0; i < NBLOBS; i++){
+        nbx[i] = W * (0.15 + Math.random() * 0.7);
+        nby[i] = H * (0.1  + Math.random() * 0.8);
+        nbr[i] = W * (0.1  + Math.random() * 0.22);
+        nbc[i] = i;
+        nbph[i]= Math.random() * 6.28;
+      }
+    }
+    buildNebula();
+
+    /* nebula color table — no interpolation needed */
+    var NCOLS = [
+      'rgba(80,40,180,',  'rgba(40,80,180,', 'rgba(120,30,140,',
+      'rgba(30,100,180,', 'rgba(160,60,120,','rgba(50,120,160,',
+      'rgba(100,50,200,'
+    ];
+
+    /* ── SHOOTING STARS ── */
+    var shots = [];
+    function spawnShot(){
+      shots.push({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.6,
+        vx: 3 + Math.random() * 5,
+        vy: 1 + Math.random() * 2,
+        life: 1,
+        len: 80 + Math.random() * 120
+      });
+    }
+    var shotTimer = 0;
+
+    /* ── TEXT TARGETS ── */
+    var tgts = [];
+    function buildText(){
+      tgts = [];
+      var off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      var ox = off.getContext('2d');
+      var fs = Math.min(W * 0.19, 108);
+      ox.font = '900 ' + fs + 'px Syne,Arial Black,sans-serif';
+      ox.fillStyle = '#fff';
+      ox.textAlign = 'center';
+      ox.textBaseline = 'middle';
+      ox.fillText('FORGE', W/2, H * 0.44);
+      var d = ox.getImageData(0,0,W,H).data;
+      var step = Math.max(4, W/82|0);
+      for(var iy = 0; iy < H; iy += step)
+        for(var ix = 0; ix < W; ix += step)
+          if(d[(iy*W+ix)*4+3] > 60) tgts.push({x:ix, y:iy});
+      for(var i = tgts.length-1; i > 0; i--){
+        var j = Math.random()*(i+1)|0;
+        var tmp = tgts[i]; tgts[i] = tgts[j]; tgts[j] = tmp;
+      }
+    }
+    buildText();
+
+    /* ── TEXT PARTICLES ── */
+    var tp = [], tphase = 0, ttimer = 0;
+    function initTP(){
+      tp = [];
+      var max = Math.min(tgts.length, 600);
+      for(var i = 0; i < max; i++){
+        var p = tgts[i];
+        /* spawn from random star positions */
+        var si = Math.floor(Math.random() * STARS);
+        tp.push({
+          x: sx[si], y: sy[si],
+          tx: p.x, ty: p.y,
+          vx: (Math.random()-0.5)*3, vy: (Math.random()-0.5)*3,
+          life: 1, arr: false,
+          hue: 200 + Math.random()*80
+        });
+      }
+    }
+    initTP();
+
+    /* ── DRAW ── */
+    function drawBg(){
+      /* deep space gradient */
+      var bg = C.createRadialGradient(CX, CY*0.8, 0, CX, CY, Math.max(W,H)*0.8);
+      bg.addColorStop(0, '#0d0820');
+      bg.addColorStop(0.4, '#080614');
+      bg.addColorStop(1, '#03020a');
+      C.fillStyle = bg;
+      C.fillRect(0,0,W,H);
+    }
+
+    function drawNebula(){
+      C.save();
+      C.globalCompositeOperation = 'screen';
+      for(var i = 0; i < NBLOBS; i++){
+        var pulse = 0.015 + 0.008 * Math.sin(T*0.4 + nbph[i]);
+        var px2 = nbx[i] + Math.sin(T*0.2+nbph[i]) * W*0.04 + mx*18;
+        var py2 = nby[i] + Math.cos(T*0.15+nbph[i]) * H*0.04 + my*12;
+        var g = C.createRadialGradient(px2, py2, 0, px2, py2, nbr[i]);
+        g.addColorStop(0, NCOLS[nbc[i]] + pulse + ')');
+        g.addColorStop(0.5, NCOLS[nbc[i]] + (pulse*0.4) + ')');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        C.fillStyle = g;
+        C.fillRect(0,0,W,H);
+      }
+      C.globalCompositeOperation = 'source-over';
+      C.restore();
+    }
+
+    function drawStars(){
+      for(var i = 0; i < STARS; i++){
+        /* parallax shift by depth */
+        var px2 = sx[i] + mx * sz[i] * 14;
+        var py2 = sy[i] + my * sz[i] * 10;
+        /* twinkle */
+        var tw = 0.4 + 0.6 * Math.abs(Math.sin(T*1.8 + i*0.7));
+        var size = 0.4 + sz[i] * 2.0;
+        /* color */
+        var r, g, b;
+        var ct = scol[i];
+        if(ct===0){r=220;g=220;b=255;}       /* blue-white */
+        else if(ct===1){r=255;g=240;b=200;}  /* warm white */
+        else if(ct===2){r=180;g=140;b=255;}  /* violet */
+        else if(ct===3){r=140;g=180;b=255;}  /* blue */
+        else if(ct===4){r=255;g=180;b=140;}  /* orange giant */
+        else if(ct===5){r=140;g=255;b=200;}  /* cyan */
+        else {r=255;g=220;b=180;}            /* yellow */
+        var al = (0.3 + sz[i]*0.7) * tw;
+        C.beginPath();
+        C.arc(px2, py2, size, 0, 6.28);
+        C.fillStyle = 'rgba('+r+','+g+','+b+','+al+')';
+        C.fill();
+        /* bright stars get a cross flare */
+        if(sz[i] > 0.85 && tw > 0.8){
+          C.strokeStyle = 'rgba('+r+','+g+','+b+','+(al*0.3)+')';
+          C.lineWidth = 0.5;
+          C.beginPath();C.moveTo(px2-size*4,py2);C.lineTo(px2+size*4,py2);C.stroke();
+          C.beginPath();C.moveTo(px2,py2-size*4);C.lineTo(px2,py2+size*4);C.stroke();
+        }
+      }
+    }
+
+    function drawBlackHoleCore(){
+      /* central gravitational lens glow */
+      var pulse = 0.5 + 0.5*Math.sin(T*0.6);
+      /* outer glow rings */
+      for(var i = 3; i >= 0; i--){
+        var g = C.createRadialGradient(CX,CY,i*22,CX,CY,(i+1)*22+8);
+        var alpha = (0.06 + pulse*0.04) * (4-i)/4;
+        g.addColorStop(0, 'rgba(140,100,255,'+alpha+')');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        C.fillStyle = g;
+        C.fillRect(0,0,W,H);
+      }
+      /* accretion ring */
+      C.save();
+      C.beginPath();
+      C.ellipse(CX, CY, 28, 10, 0, 0, 6.28);
+      C.strokeStyle = 'rgba(180,140,255,'+(0.3+pulse*0.2)+')';
+      C.lineWidth = 2;
+      C.stroke();
+      C.restore();
+      /* dark core */
+      var core = C.createRadialGradient(CX,CY,0,CX,CY,14);
+      core.addColorStop(0, 'rgba(0,0,0,0.95)');
+      core.addColorStop(1, 'rgba(0,0,0,0)');
+      C.fillStyle = core;
+      C.beginPath(); C.arc(CX,CY,14,0,6.28); C.fill();
+    }
+
+    function drawShootingStars(){
+      shotTimer++;
+      if(shotTimer > 180 + Math.random()*300){
+        spawnShot(); shotTimer = 0;
+      }
+      for(var i = shots.length-1; i >= 0; i--){
+        var s = shots[i];
+        s.x += s.vx; s.y += s.vy; s.life -= 0.018;
+        if(s.life <= 0 || s.x > W+20 || s.y > H+20){shots.splice(i,1); continue;}
+        var ex = s.x - Math.cos(Math.atan2(s.vy,s.vx)) * s.len;
+        var ey = s.y - Math.sin(Math.atan2(s.vy,s.vx)) * s.len;
+        var grad = C.createLinearGradient(s.x,s.y,ex,ey);
+        grad.addColorStop(0, 'rgba(255,255,255,'+(s.life*0.9)+')');
+        grad.addColorStop(0.3, 'rgba(200,180,255,'+(s.life*0.4)+')');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        C.beginPath(); C.moveTo(s.x,s.y); C.lineTo(ex,ey);
+        C.strokeStyle = grad; C.lineWidth = 1.5*s.life; C.stroke();
+      }
+    }
+
+    /* ── TEXT PARTICLE SYSTEM ── */
+    function updateText(){
+      if(T > 0.1 && Math.round(T*60) % 300 === 0){ tphase=0; ttimer=0; initTP(); }
+      if(tphase === 0){
+        var all = true;
+        for(var i=0; i<tp.length; i++){
+          var p = tp[i];
+          var dx = p.tx-p.x, dy = p.ty-p.y;
+          var dist = Math.sqrt(dx*dx+dy*dy);
+          if(dist > 2.5){
+            all = false;
+            var spd = Math.max(dist*0.08, 1.8);
+            p.vx += (dx/dist)*spd*0.38; p.vy += (dy/dist)*spd*0.38;
+            p.vx *= 0.75; p.vy *= 0.75;
+          } else { p.x=p.tx; p.y=p.ty; p.vx=0; p.vy=0; p.arr=true; }
+          p.x += p.vx; p.y += p.vy;
+        }
+        if(all || ttimer > 160){ tphase=1; ttimer=0; }
+        ttimer++;
+      } else if(tphase === 1){
+        ttimer++; if(ttimer > 120){ tphase=2; ttimer=0; }
+      } else {
+        if(ttimer === 0){
+          for(var i=0; i<tp.length; i++){
+            /* explode outward like a supernova */
+            var angle = Math.atan2(tp[i].ty-CY, tp[i].tx-CX);
+            var spd = 2 + Math.random()*7;
+            tp[i].vx = Math.cos(angle)*spd; tp[i].vy = Math.sin(angle)*spd;
+            tp[i].arr = false;
+          }
+        }
+        ttimer++;
+        for(var i=0; i<tp.length; i++){
+          tp[i].vx *= 0.97; tp[i].vy *= 0.97;
+          tp[i].x += tp[i].vx; tp[i].y += tp[i].vy;
+          tp[i].life -= 0.014;
+        }
+        if(ttimer > 80){ tphase=0; ttimer=0; initTP(); }
+      }
+
+      /* draw particles */
+      for(var i=0; i<tp.length; i++){
+        var p = tp[i]; if(p.life <= 0) continue;
+        var al = Math.min(1, p.life);
+        var shimmer = tphase===1 ? 0.55+0.45*Math.sin(T*3+p.tx*0.05+p.ty*0.04) : 1;
+        C.beginPath(); C.arc(p.x, p.y, 1.8, 0, 6.28);
+        C.fillStyle = 'hsla('+p.hue+',80%,75%,'+(al*0.88*shimmer)+')';
+        C.fill();
+        if(p.arr && tphase===1){
+          C.beginPath(); C.arc(p.x, p.y, 6, 0, 6.28);
+          C.fillStyle = 'hsla('+p.hue+',70%,60%,'+(0.07*shimmer)+')';
+          C.fill();
+        }
+      }
+
+      /* glowing FORGE text on hold */
+      if(tphase===1 && ttimer > 12){
+        var al2 = Math.min(1, (ttimer-12)/18);
+        var fs = Math.min(W*0.19, 108);
+        C.save();
+        C.globalAlpha = al2;
+        C.font = '900 '+fs+'px Syne,Arial Black,sans-serif';
+        C.textAlign = 'center'; C.textBaseline = 'middle';
+        /* outer nebula glow */
+        C.shadowColor = 'rgba(160,100,255,1)';
+        C.shadowBlur = 60;
+        C.fillStyle = 'rgba(180,140,255,0.6)';
+        C.fillText('FORGE', W/2, H*0.44);
+        C.shadowBlur = 120;
+        C.fillStyle = 'rgba(120,80,200,0.25)';
+        C.fillText('FORGE', W/2, H*0.44);
+        C.shadowBlur = 0;
+        /* crisp starlight core */
+        var gr = C.createLinearGradient(W*0.22, H*0.36, W*0.78, H*0.52);
+        gr.addColorStop(0, 'rgba(240,230,255,1)');
+        gr.addColorStop(0.4, 'rgba(255,255,255,1)');
+        gr.addColorStop(0.7, 'rgba(200,180,255,0.97)');
+        gr.addColorStop(1, 'rgba(160,130,240,0.92)');
+        C.fillStyle = gr;
+        C.fillText('FORGE', W/2, H*0.44);
+        C.restore();
+      }
+    }
+
+    function drawVignette(){
+      var g = C.createRadialGradient(CX,CY,H*0.1,CX,CY,W*0.85);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.82)');
+      C.fillStyle = g; C.fillRect(0,0,W,H);
+    }
+
+    /* ── MAIN LOOP ── */
+    function frame(){
+      drawBg();
+      drawNebula();
+      drawStars();
+      drawBlackHoleCore();
+      drawShootingStars();
+      updateText();
+      drawVignette();
+      T += 0.018;
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
+  if(document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
+})();
+
+/* CARD MINI ANIMATIONS */
+function initC(id,fn){
+  var el=document.getElementById(id);if(!el)return;
+  var cv=el.querySelector('canvas');if(!cv)return;
+  cv.width=cv.offsetWidth||285;cv.height=cv.offsetHeight||170;
+  var cx=cv.getContext('2d');var af;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)(function lp(){af=requestAnimationFrame(lp);fn(cx,cv.width,cv.height,performance.now());})();else cancelAnimationFrame(af);});}).observe(el);
+}
+initC('c1',function(cx,W,H,t){cx.clearRect(0,0,W,H);for(var i=0;i<100;i++){cx.fillStyle='rgba(255,255,255,'+(Math.random()*0.025)+')';cx.fillRect(Math.random()*W,Math.random()*H,1,1);}var y=((t*0.016)%H);cx.fillStyle='rgba(255,255,255,0.04)';cx.fillRect(0,y,W,2);});
+var as2=[];for(var i2=0;i2<8;i2++)as2.push({x:Math.random()*285,y:Math.random()*170,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,r:Math.random()*3+1});
+initC('c2',function(cx,W,H){cx.clearRect(0,0,W,H);as2.forEach(function(s){s.x+=s.vx;s.y+=s.vy;if(s.x<0||s.x>W)s.vx*=-1;if(s.y<0||s.y>H)s.vy*=-1;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fillStyle='rgba(100,140,220,0.22)';cx.fill();});});
+initC('c3',function(cx,W,H,t){cx.clearRect(0,0,W,H);for(var i=0;i<35;i++){var x=(i*73.1+t*0.01*(i%3?1:-1))%W,y=(i*51.7+t*0.004)%H;cx.beginPath();cx.arc(x,y,Math.random()*0.9+0.2,0,6.28);cx.fillStyle='rgba(180,150,255,'+(0.2+0.3*Math.abs(Math.sin(t*0.002+i)))+')';cx.fill();}var p2=0.5+0.5*Math.sin(t*0.002),g2=cx.createRadialGradient(W/2,H/2,0,W/2,H/2,55);g2.addColorStop(0,'rgba(100,60,255,'+(0.1*p2)+')');g2.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g2;cx.fillRect(0,0,W,H);});
+initC('c4',function(cx,W,H,t){cx.clearRect(0,0,W,H);cx.strokeStyle='rgba(255,60,200,0.06)';cx.lineWidth=0.5;for(var x=0;x<W;x+=20){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();}for(var y=0;y<H;y+=20){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();}var r2=(t*0.055)%75;cx.beginPath();cx.arc(W/2,H/2,r2,0,6.28);cx.strokeStyle='rgba(255,80,200,'+(Math.max(0,0.5-r2/75))+')';cx.lineWidth=1.5;cx.stroke();});
+var bc2=[];for(var i3=0;i3<10;i3++)bc2.push({x:Math.random()*285,y:Math.random()*170,r:Math.random()*11+5,vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,ph:Math.random()*6.28});
+initC('c5',function(cx,W,H){cx.clearRect(0,0,W,H);bc2.forEach(function(c2){c2.x+=c2.vx;c2.y+=c2.vy;c2.ph+=0.02;if(c2.x<-c2.r||c2.x>W+c2.r)c2.vx*=-1;if(c2.y<-c2.r||c2.y>H+c2.r)c2.vy*=-1;var p3=0.7+0.3*Math.sin(c2.ph);cx.beginPath();cx.arc(c2.x,c2.y,c2.r*p3,0,6.28);cx.strokeStyle='rgba(0,220,100,'+(0.18*p3)+')';cx.lineWidth=0.8;cx.stroke();cx.fillStyle='rgba(0,180,80,'+(0.04*p3)+')';cx.fill();});});
+initC('c6',function(cx,W,H,t){cx.clearRect(0,0,W,H);for(var i=0;i<4;i++){var y2=H*0.5+i*16+Math.sin(t*0.0018+i)*5,g2=cx.createLinearGradient(0,y2-7,0,y2+7);g2.addColorStop(0,'rgba(255,180,50,0)');g2.addColorStop(0.5,'rgba(255,160,30,'+(0.07-i*0.012)+')');g2.addColorStop(1,'rgba(255,180,50,0)');cx.fillStyle=g2;cx.fillRect(0,y2-7,W,14);}});
+initC('c7',function(cx,W,H,t){cx.clearRect(0,0,W,H);var bars=[0.7,0.45,0.85,0.55,0.65];bars.forEach(function(v,i){var bw=16,x=28+i*(bw+9),h2=v*H*0.5*(0.55+0.45*Math.abs(Math.sin(t*0.001+i*0.8))),y=H*0.75-h2;cx.fillStyle='rgba(40,100,220,'+(0.14+v*0.1)+')';cx.fillRect(x,y,bw,h2);cx.fillStyle='rgba(40,100,220,0.35)';cx.fillRect(x,y,bw,2);});});
+initC('c8',function(cx,W,H,t){cx.clearRect(0,0,W,H);[{cx2:W*0.3,cy2:H*0.45,ph:0},{cx2:W*0.65,cy2:H*0.55,ph:Math.PI}].forEach(function(rp){var r3=((t*0.018+rp.ph)%55);cx.beginPath();cx.arc(rp.cx2,rp.cy2,r3,0,6.28);cx.strokeStyle='rgba(255,255,255,'+(Math.max(0,0.16-r3/55*0.16))+')';cx.lineWidth=0.7;cx.stroke();});});
+
+var revEls=document.querySelectorAll('.rev');
+var ro=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('vis');},i*80);ro.unobserve(e.target);}});},{threshold:0.07,rootMargin:'0px 0px -40px 0px'});
+revEls.forEach(function(r){ro.observe(r);});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+var ss=document.getElementById('styleScroll');
+var dn=false,ssx,ssl;
+if(ss){
+  ss.addEventListener('mousedown',function(e){dn=true;ssx=e.pageX-ss.offsetLeft;ssl=ss.scrollLeft;});
+  ss.addEventListener('mouseleave',function(){dn=false;});
+  ss.addEventListener('mouseup',function(){dn=false;});
+  ss.addEventListener('mousemove',function(e){if(!dn)return;e.preventDefault();ss.scrollLeft=ssl-(e.pageX-ss.offsetLeft-ssx)*1.2;});
+}
+
+var selGoal='sales',selStyle='noir',genCode='';
+document.querySelectorAll('.gc').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.gc').forEach(function(x){x.classList.remove('on');});c.classList.add('on');selGoal=c.dataset.goal;});});
+document.querySelectorAll('.spc').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.spc').forEach(function(x){x.classList.remove('on');});c.classList.add('on');selStyle=c.dataset.style;});});
+
+var STYLES={
+noir:'STYLE: Noir Cinematic. BG:#080808 pure black. Text:#f5f5f0 headings, #888 body. Accent:#fff and #cc3300 red ONLY. Fonts: Bebas Neue (80px+ headings), Inter 400 body from Google. NO border-radius. White button solid rectangle. Thin red 1px separators. Slow 1s fade animations. Tone: dark, cinematic, unforgettable.',
+arctic:'STYLE: Arctic Minimal. BG:#f7f9ff, sections:#fff. Text:#0d1628 headings, #4a5568 body. Accent:#2563eb blue. Fonts: DM Sans 800 and 400 from Google. Extreme whitespace 100px+. Cards: white, border:1px solid #dce8ff, blue shadow hover. Buttons: solid #2563eb, 6px radius. NO movement animations, opacity only. Tone: surgical, precise, trustworthy.',
+space:'STYLE: Deep Space. BG:#04020e radial to #0a0520. Text:#e8e0ff headings, rgba(200,180,255,0.7) body. Accent:#7c3aed violet, #06b6d4 cyan, #f4c642 gold CTAs. Fonts: Space Grotesk 700 and 400 from Google. Cards: rgba(255,255,255,0.04) bg, rgba(150,100,255,0.15) border, blur(8px). Buttons: gradient violet-cyan, glow. Float animation on hero. Tone: expansive, premium, visionary.',
+tokyo:'STYLE: Neon Tokyo. BG:#08000f. Text:#fff headings, #d0b0ff body. Accent:#ff3cbe pink, #00d4ff cyan, #ffe44d yellow. Fonts: Rajdhani 700 headings, Inter 400 from Google. Grid background faint. Cards: dark glass, neon pink border 1px rgba. Buttons: pink-cyan gradient, strong glow. Tone: electric, vibrant, high-voltage.',
+bio:'STYLE: Bio Lab. BG:#020c06. Text:#d4ffe0 headings, #70a880 body. Accent:#00ff78 neon green. Fonts: JetBrains Mono 700 headings, Inter 400 from Google. Cards: #041008 bg, rgba(0,255,120,0.15) border, green glow. Buttons: border:1px solid #00ff78, transparent, green text. Tone: clinical, innovative, precision science.',
+desert:'STYLE: Desert Sun. BG:#fdf4e3, sections:#fae8c4. Text:#2a1500 headings, #6b4020 body. Accent:#d4882a amber, #ff6b2b terracotta. Fonts: Cormorant Garamond 700 italic headings, Lato 400 from Google. Cards: white, 1px solid #e8c88a border, 16px radius, warm shadow. Buttons: terracotta fill, white text, 50px pill. Tone: artisan, warm, premium lifestyle.',
+cobalt:'STYLE: Cobalt Pro. BG:#f0f4ff, sections:#fff. Text:#0a1628 headings, #3d5273 body. Accent:#1e40af navy, #3b82f6 blue. Fonts: Plus Jakarta Sans 700 and 400 from Google. Big stats section. Cards: white, #c7d9f5 border, soft shadow. Buttons: solid #1e40af, 8px radius. Tone: authoritative, enterprise, results-proven.',
+ink:'STYLE: Studio Ink. BG:#0c0c0c. Text:#f0f0f0 headings, #888 body. Accent:#fff and #c8c8c8 silver ONLY. Fonts: Cormorant Garamond 700 italic headings, Inter 300 body from Google. NO color. White rectangular buttons 0 radius. 0.5px silver rules. Oversized section numbers. Tone: monochrome mastery, timeless, prestigious.'
+};
+var GOALS={
+sales:'Drive product/service sales: product showcase with pricing, urgency triggers, guarantee badge, prominent buy CTAs',
+leads:'Generate qualified leads: compelling lead form with specific offer, free consultation CTA, 3 trust signals',
+booking:'Drive appointment bookings: show booking process in 3 steps, mention availability, strong book now CTA',
+portfolio:'Showcase creative work: prominent project gallery, 3 case study highlights with results, skills list, contact CTA',
+saas:'Drive free trial SaaS signups: feature highlights, pricing tiers, demo CTA button, FAQ addressing top objections',
+info:'Build authority and educate: expert credentials, content preview section, newsletter signup with lead magnet promise'
+};
+
+async function generateSite(){
+  var name=document.getElementById('bName').value.trim();
+  var desc=document.getElementById('bDesc').value.trim();
+  if(!name||!desc){
+    if(!name){var el=document.getElementById('bName');el.style.borderColor='#ef4444';setTimeout(function(){el.style.borderColor='';},2000);}
+    if(!desc){var el2=document.getElementById('bDesc');el2.style.borderColor='#ef4444';setTimeout(function(){el2.style.borderColor='';},2000);}
+    return;
+  }
+  var aud=document.getElementById('bAud').value.trim();
+  var btn=document.getElementById('genBtn');btn.disabled=true;
+  document.getElementById('statusBar').style.display='flex';
+  document.getElementById('errBox').style.display='none';
+  document.getElementById('outWrap').style.display='none';
+  var steps=['Analyzing your business...','Designing layout...','Writing conversion copy...','Building your website...','Polishing final details...'];
+  var si=0;var stEl=document.getElementById('statusTxt');stEl.textContent=steps[0];
+  var tmr=setInterval(function(){si=(si+1)%steps.length;stEl.textContent=steps[si];},2000);
+  var sys='You are FORGE, the world best AI website generator. Create visually stunning, conversion-optimized, production-ready single-page websites.\n\n'+STYLES[selStyle]+'\n\nMANDATORY SECTIONS (in order):\n1. Sticky nav: logo + icon left, links + CTA button right. JS: transparent bg to solid on scrollY>60.\n2. Hero: transformation headline. Subheadline with social proof stat. ONE primary CTA button. Row of 3 stats.\n3. Pain: 3 specific audience pain points.\n4. Solution: Brand as THE answer. 3 differentiators with icons.\n5. How it works: 3 numbered steps.\n6. Features: 6 cards (icon + title + 1 sentence).\n7. Testimonials: 3 cards with SPECIFIC result.\n8. Stats bar: 4 large numbers.\n9. FAQ: 5 objection-handling questions.\n10. Final CTA: urgency angle.\n11. Footer.\n\nTECHNICAL: single HTML file, all CSS in style tag, all JS inline. Google Fonts via @import. IntersectionObserver scroll-reveal. Nav JS for scroll transparency. Mobile-first 768px breakpoint. placehold.co images. NO external JS libraries.\nOUTPUT: return ONLY complete HTML starting with <!DOCTYPE html>. Nothing else.';
+  var usr='Create a premium website:\nBusiness: '+name+'\nDescription: '+desc+'\nAudience: '+(aud||'General')+'\nGoal: '+GOALS[selGoal]+'\nStyle: '+selStyle+'\nMake it exceptional.';
+  try{
+    var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:[{role:'user',content:usr}]})});
+    clearInterval(tmr);
+    if(!res.ok){var e=await res.json().catch(function(){return {};});throw new Error(e.error&&e.error.message||'HTTP '+res.status);}
+    var data=await res.json();
+    var code=data.content.map(function(b){return b.text||'';}).join('');
+    var bt=String.fromCharCode(96);var btre=new RegExp(bt+bt+bt+'[a-z]*','g');var btr2=new RegExp(bt+bt+bt,'g');code=code.replace(/^[\s\S]*?<!DOCTYPE/i,'<!DOCTYPE').replace(btre,'').replace(btr2,'').trim();
+    if(!code.includes('<html')&&!code.includes('<!DOCTYPE'))code='<!DOCTYPE html>\n'+code;
+    genCode=code;
+    stEl.textContent='Your site is ready!';
+    var sb=document.getElementById('statusBar');sb.style.background='rgba(16,185,129,0.08)';sb.style.borderColor='rgba(16,185,129,0.2)';sb.querySelector('.sp3').style.background='#10b981';
+    document.getElementById('cbl').textContent=genCode;document.getElementById('pfr').srcdoc=genCode;document.getElementById('outWrap').style.display='block';
+  }catch(err){
+    clearInterval(tmr);document.getElementById('statusBar').style.display='none';
+    document.getElementById('errBox').style.display='block';
+    document.getElementById('errBox').textContent='Error: '+(err.message||'Unknown error.');
+  }finally{btn.disabled=false;}
+}
+function swTab(t2,btn){document.querySelectorAll('.tab2').forEach(function(x){x.classList.remove('on');});btn.classList.add('on');document.getElementById('tp').style.display=t2==='preview'?'':'none';document.getElementById('tc3').style.display=t2==='code'?'':'none';}
+function cpCode(){navigator.clipboard.writeText(genCode).catch(function(){});var b=document.querySelector('.cpb');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy code';},2000);}
+function dlSite(){if(!genCode)return;var a=document.createElement('a');a.href='data:text/html;charset=utf-8,'+encodeURIComponent(genCode);a.download='my-forge-site.html';a.click();}
+function resetB(){document.getElementById('outWrap').style.display='none';var sb=document.getElementById('statusBar');sb.style.display='none';sb.style.background='';sb.style.borderColor='';genCode='';document.getElementById('bName').scrollIntoView({behavior:'smooth',block:'center'});}
+
+</script>
+</body>
+</html>
